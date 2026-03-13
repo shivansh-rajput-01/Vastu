@@ -277,32 +277,42 @@ const isPointInPoly = (poly, pt) => {
 
 // --- MODAL ---
 const VastuBarChartModal = ({ zoneAreas, onClose, division }) => {
-    const stageRef = useRef(null); // Print ke liye ref add kiya
+  const stageRef = useRef(null); // Print ke liye ref add kiya
 
-    if (division === 32) return null;
-    const activeKeys = division === 16 ? ZONES_KEYS : ZONES_KEYS.filter((_, i) => i % 2 === 0);
-    
-    const stats = useMemo(() => {
-        const areas = activeKeys.map(k => zoneAreas[k] || 0);
-        const totalArea = areas.reduce((a, b) => a + b, 0);
-        const A = totalArea / division;
-        return { balancedArea: A, lowerB: A * 0.8, upperB: A * 1.2, maxA: Math.max(...areas, A * 1.5, 130) };
-    }, [zoneAreas, division, activeKeys]);
+  if (division === 32) return null;
+  const activeKeys =
+    division === 16 ? ZONES_KEYS : ZONES_KEYS.filter((_, i) => i % 2 === 0);
 
-    const chartWidth = 950; const chartHeight = 500;
-    const pL = 70; const pR = 160; const pT = 60; const pB = 60;
-    const iH = chartHeight - pT - pB;
-    const yScale = (v) => (v / (stats.maxA || 1)) * iH;
+  const stats = useMemo(() => {
+    const areas = activeKeys.map((k) => zoneAreas[k] || 0);
+    const totalArea = areas.reduce((a, b) => a + b, 0);
+    const A = totalArea / division;
+    return {
+      balancedArea: A,
+      lowerB: A * 0.8,
+      upperB: A * 1.2,
+      maxA: Math.max(...areas, A * 1.5, 130),
+    };
+  }, [zoneAreas, division, activeKeys]);
 
-    // --- Print Function ---
-    const handlePrint = () => {
-        if (!stageRef.current) return;
-        
-        // Stage ko image (dataURL) mein convert karna
-        const dataUrl = stageRef.current.toDataURL({ pixelRatio: 2 }); // High quality print
-        
-        const printWindow = window.open('', '_blank');
-        printWindow.document.write(`
+  const chartWidth = 950;
+  const chartHeight = 500;
+  const pL = 70;
+  const pR = 160;
+  const pT = 60;
+  const pB = 60;
+  const iH = chartHeight - pT - pB;
+  const yScale = (v) => (v / (stats.maxA || 1)) * iH;
+
+  // --- Print Function ---
+  const handlePrint = () => {
+    if (!stageRef.current) return;
+
+    // Stage ko image (dataURL) mein convert karna
+    const dataUrl = stageRef.current.toDataURL({ pixelRatio: 2 }); // High quality print
+
+    const printWindow = window.open("", "_blank");
+    printWindow.document.write(`
             <html>
                 <head>
                     <title>Print Bar Chart</title>
@@ -323,78 +333,236 @@ const VastuBarChartModal = ({ zoneAreas, onClose, division }) => {
                 </body>
             </html>
         `);
-        printWindow.document.close();
-    };
+    printWindow.document.close();
+  };
 
-    return (
-        <div style={{ position: "fixed", inset: 0, backgroundColor: "rgba(15, 23, 42, 0.8)", backdropFilter: "blur(8px)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 5000, padding: "20px" }}>
-            <div style={{ backgroundColor: "white", width: "100%", maxWidth: "1050px", borderRadius: "20px", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5)", overflow: "hidden" }}>
-                
-                {/* Header with Print Button */}
-                <div style={{ padding: "15px 25px", background: "#f8fafc", borderBottom: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <h3 style={{ margin: 0, color: "#1e293b", fontSize: "1.1rem", fontWeight: "700" }}>BAR CHART ANALYSIS</h3>
-                    
-                    <div style={{ display: "flex", gap: "10px" }}>
-                        <button 
-                            onClick={handlePrint} 
-                            style={{ 
-                                background: "#3498db", 
-                                color: "white", 
-                                border: "none", 
-                                padding: "6px 15px", 
-                                borderRadius: "8px", 
-                                cursor: "pointer", 
-                                fontWeight: "bold",
-                                fontSize: "13px"
-                            }}
-                        >
-                            Print Chart
-                        </button>
-                        <button onClick={onClose} style={{ background: "#fee2e2", color: "#ef4444", border: "none", borderRadius: "10px", width: "32px", height: "32px", cursor: "pointer", fontWeight: "bold" }}>✕</button>
-                    </div>
-                </div>
+  return (
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        backgroundColor: "rgba(15, 23, 42, 0.8)",
+        backdropFilter: "blur(8px)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        zIndex: 5000,
+        padding: "20px",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "white",
+          width: "100%",
+          maxWidth: "1050px",
+          borderRadius: "20px",
+          boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5)",
+          overflow: "hidden",
+        }}
+      >
+        {/* Header with Print Button */}
+        <div
+          style={{
+            padding: "15px 25px",
+            background: "#f8fafc",
+            borderBottom: "1px solid #e2e8f0",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <h3
+            style={{
+              margin: 0,
+              color: "#1e293b",
+              fontSize: "1.1rem",
+              fontWeight: "700",
+            }}
+          >
+            BAR CHART ANALYSIS
+          </h3>
 
-                <div style={{ padding: "30px", overflowX: "auto" }}>
-                    <Stage width={chartWidth} height={chartHeight} ref={stageRef}>
-                        <Layer>
-                            {/* Y-Axis Ticks */}
-                            {[0, 20, 40, 60, 80, 100, 120].map(v => (
-                                <Group key={v}>
-                                    <Text x={10} y={chartHeight - pB - yScale(v) - 5} text={v.toString()} fontSize={11} fill="#64748b" width={50} align="right" />
-                                    <Line points={[pL - 5, chartHeight - pB - yScale(v), pL, chartHeight - pB - yScale(v)]} stroke="#cbd5e1" strokeWidth={1} />
-                                </Group>
-                            ))}
-
-                            <Line points={[pL, pT, pL, chartHeight - pB]} stroke="#475569" strokeWidth={1.5} />
-                            <Line points={[pL, chartHeight - pB, chartWidth - pR, chartHeight - pB]} stroke="#475569" strokeWidth={1.5} />
-
-                            {activeKeys.map((k, i) => {
-                                const area = zoneAreas[k] || 0;
-                                const barSpace = (chartWidth - pL - pR) / activeKeys.length;
-                                const h = yScale(area); const x = pL + i * barSpace;
-                                return (
-                                    <Group key={k}>
-                                        <Rect x={x + 5} y={chartHeight - pB - h} width={barSpace - 10} height={h} fill={ZONES_DATA_16[k].color} cornerRadius={[4, 4, 0, 0]} />
-                                        <Text x={x + barSpace/2 - 5} y={chartHeight - pB - h - 10} text={(Math.round(area * 100) / 100).toString()} fontSize={10} fill="#475569" rotation={-90} align="right" />
-                                        <Text x={x} y={chartHeight - pB + 10} width={barSpace} text={k} align="center" fontSize={10} fontStyle="bold" fill="#1e293b" />
-                                    </Group>
-                                );
-                            })}
-
-                            <Line points={[pL, chartHeight - pB - yScale(stats.upperB), chartWidth - pR, chartHeight - pB - yScale(stats.upperB)]} stroke="#ef4444" dash={[8, 4]} strokeWidth={2} />
-                            <Text x={chartWidth - pR + 10} y={chartHeight - pB - yScale(stats.upperB) - 7} text="Upper Balance" fontSize={11} fontStyle="bold" fill="#1e293b" />
-
-                            <Line points={[pL, chartHeight - pB - yScale(stats.balancedArea), chartWidth - pR, chartHeight - pB - yScale(stats.balancedArea)]} stroke="#22c55e" dash={[8, 4]} strokeWidth={2} />
-                            <Text x={chartWidth - pR + 10} y={chartHeight - pB - yScale(stats.balancedArea) - 7} text="Line of Balance" fontSize={11} fontStyle="bold" fill="#1e293b" />
-
-                            <Line points={[pL, chartHeight - pB - yScale(stats.lowerB), chartWidth - pR, chartHeight - pB - yScale(stats.lowerB)]} stroke="#ef4444" dash={[8, 4]} strokeWidth={2} />
-                            <Text x={chartWidth - pR + 10} y={chartHeight - pB - yScale(stats.lowerB) - 7} text="Lower Balance" fontSize={11} fontStyle="bold" fill="#1e293b" />
-                        </Layer>
-                    </Stage>
-                </div>
-            </div>
+          <div style={{ display: "flex", gap: "10px" }}>
+            <button
+              onClick={handlePrint}
+              style={{
+                background: "#3498db",
+                color: "white",
+                border: "none",
+                padding: "6px 15px",
+                borderRadius: "8px",
+                cursor: "pointer",
+                fontWeight: "bold",
+                fontSize: "13px",
+              }}
+            >
+              Print Chart
+            </button>
+            <button
+              onClick={onClose}
+              style={{
+                background: "#fee2e2",
+                color: "#ef4444",
+                border: "none",
+                borderRadius: "10px",
+                width: "32px",
+                height: "32px",
+                cursor: "pointer",
+                fontWeight: "bold",
+              }}
+            >
+              ✕
+            </button>
+          </div>
         </div>
-    );
+
+        <div style={{ padding: "30px", overflowX: "auto" }}>
+          <Stage width={chartWidth} height={chartHeight} ref={stageRef}>
+            <Layer>
+              {/* Y-Axis Ticks */}
+              {[0, 20, 40, 60, 80, 100, 120].map((v) => (
+                <Group key={v}>
+                  <Text
+                    x={10}
+                    y={chartHeight - pB - yScale(v) - 5}
+                    text={v.toString()}
+                    fontSize={11}
+                    fill="#64748b"
+                    width={50}
+                    align="right"
+                  />
+                  <Line
+                    points={[
+                      pL - 5,
+                      chartHeight - pB - yScale(v),
+                      pL,
+                      chartHeight - pB - yScale(v),
+                    ]}
+                    stroke="#cbd5e1"
+                    strokeWidth={1}
+                  />
+                </Group>
+              ))}
+
+              <Line
+                points={[pL, pT, pL, chartHeight - pB]}
+                stroke="#475569"
+                strokeWidth={1.5}
+              />
+              <Line
+                points={[
+                  pL,
+                  chartHeight - pB,
+                  chartWidth - pR,
+                  chartHeight - pB,
+                ]}
+                stroke="#475569"
+                strokeWidth={1.5}
+              />
+
+              {activeKeys.map((k, i) => {
+                const area = zoneAreas[k] || 0;
+                const barSpace = (chartWidth - pL - pR) / activeKeys.length;
+                const h = yScale(area);
+                const x = pL + i * barSpace;
+                return (
+                  <Group key={k}>
+                    <Rect
+                      x={x + 5}
+                      y={chartHeight - pB - h}
+                      width={barSpace - 10}
+                      height={h}
+                      fill={ZONES_DATA_16[k].color}
+                      cornerRadius={[4, 4, 0, 0]}
+                    />
+                    <Text
+                      x={x + barSpace / 2 - 5}
+                      y={chartHeight - pB - h - 10}
+                      text={(Math.round(area * 100) / 100).toString()}
+                      fontSize={10}
+                      fill="#475569"
+                      rotation={-90}
+                      align="right"
+                    />
+                    <Text
+                      x={x}
+                      y={chartHeight - pB + 10}
+                      width={barSpace}
+                      text={k}
+                      align="center"
+                      fontSize={10}
+                      fontStyle="bold"
+                      fill="#1e293b"
+                    />
+                  </Group>
+                );
+              })}
+
+              <Line
+                points={[
+                  pL,
+                  chartHeight - pB - yScale(stats.upperB),
+                  chartWidth - pR,
+                  chartHeight - pB - yScale(stats.upperB),
+                ]}
+                stroke="#ef4444"
+                dash={[8, 4]}
+                strokeWidth={2}
+              />
+              <Text
+                x={chartWidth - pR + 10}
+                y={chartHeight - pB - yScale(stats.upperB) - 7}
+                text="Upper Balance"
+                fontSize={11}
+                fontStyle="bold"
+                fill="#1e293b"
+              />
+
+              <Line
+                points={[
+                  pL,
+                  chartHeight - pB - yScale(stats.balancedArea),
+                  chartWidth - pR,
+                  chartHeight - pB - yScale(stats.balancedArea),
+                ]}
+                stroke="#22c55e"
+                dash={[8, 4]}
+                strokeWidth={2}
+              />
+              <Text
+                x={chartWidth - pR + 10}
+                y={chartHeight - pB - yScale(stats.balancedArea) - 7}
+                text="Line of Balance"
+                fontSize={11}
+                fontStyle="bold"
+                fill="#1e293b"
+              />
+
+              <Line
+                points={[
+                  pL,
+                  chartHeight - pB - yScale(stats.lowerB),
+                  chartWidth - pR,
+                  chartHeight - pB - yScale(stats.lowerB),
+                ]}
+                stroke="#ef4444"
+                dash={[8, 4]}
+                strokeWidth={2}
+              />
+              <Text
+                x={chartWidth - pR + 10}
+                y={chartHeight - pB - yScale(stats.lowerB) - 7}
+                text="Lower Balance"
+                fontSize={11}
+                fontStyle="bold"
+                fill="#1e293b"
+              />
+            </Layer>
+          </Stage>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 // --- MAIN TOOL ---
@@ -800,6 +968,17 @@ const VastuToolProfessional = () => {
                     </Group>
                   );
                 })}
+
+                {/* RED DOTTED REFERENCE LINE (Selected Wall Center to Map Center) */}
+                {wallMid && center && (
+                  <Line
+                    points={[center.x, center.y, wallMid.x, wallMid.y]}
+                    stroke="red"
+                    dash={[10, 5]}
+                    strokeWidth={2}
+                    listening={false}
+                  />
+                )}
                 <Circle
                   x={center.x}
                   y={center.y}
