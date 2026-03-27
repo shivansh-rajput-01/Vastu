@@ -13,40 +13,250 @@ import {
 import useImage from "use-image";
 
 // --- CLIENT DATA (ORIGINAL RESTORED) ---
+// const ZONES_DATA_32 = {
+//   E1: "This Entrance Causes Fire Accidents And Unexpected Losses",
+//   E2: "This Entrance Induces Wasteful Expenditure. For An Expecting Mother, It Will Increase The Probability Of Birth Of Baby.",
+//   E3: "This Is An Auspicious Zone Entrance Which Brings Money, Profits And Overall Success",
+//   E4: "This Entrance Helps The Inhabitants Build Beneficial And Close Association With Government Officials Or With Those In Authority",
+//   E5: "This Entrance Makes People Extremely Short-tempered, Bordering On Insanity At Times.",
+//   E6: "This Entrance Makes It Difficult For People To Keep Their Word Making Them Appear Unreliable.",
+//   E7: "People Of Such Houses Become Insensitive Towards The Problems Of Other People.",
+//   E8: "This Entrance Paves Way For Accidents, Financial Losses, Burglary And Other Such Problems.",
+//   S1: "This Entrance Negatively Impacts Children, Especially The Boys Of The House. Their Actions Go Against Their Parents Expectations.",
+//   S2: "This Entrance Increase The Tendency To Work For Others. It Is Good For People Working In M Or Similar Setups.",
+//   S3: "This Entrance Brings Immense Prosperity. The Occupants Of Such A House Become Smarter And Their Work Gets Done Easily",
+//   S4: "Industries In Such Plots Are Highly Successful. The Family Residing In Such A Space Is Bless With More Sons.",
+//   S5: "The People In Such Houses Are Rarely Free From Debts. They Feel Incapable Of Making Good Use Of Their Intellect.",
+//   S6: "A Door Inducing Abysmal Poverty",
+//   S7: "People Residing In Such Houses Suffer, As Their Efforts Towards A Profession Or Relationship Keep Going Waste.",
+//   S8: "The Most Ominous Entrance, Gradually Disconnects The Family From The Rest Of The World.",
+//   W1: "This Entrance IS NEGATIVE FOT THE RESIDENTS Financial Position And Life Span",
+//   W2: "Creates Instability In Career. Lack Clarity Of Thought.",
+//   W3: "This Entrance Brings Astounding Growth And Prosperity.",
+//   W4: "Overall It Is Good Entrance. Generally Smooth Life.",
+//   W5: "Entrance Makes One A Perfectionist To The Extent Of Becoming Delusional.",
+//   W6: "This Entrance Makes People Prone To Mental Depression.",
+//   W7: "Causes Loss Of General Happiness. Resorts To Drugs And Alcohol.",
+//   W8: "Do Not Mind Adopting Unfair And Unlawful Means.",
+//   N1: "Harm Caused By Bad Intentions Of Other People.",
+//   N2: "A Fear Of Enemies Stalks People Living In Such Houses.",
+//   N3: "Bring Lots Of Money And Male Progeny.",
+//   N4: "Abundance Of Money, Inherited And / Or Earned.",
+//   N5: "Makes People Religious, Non-aggressive And Calm.",
+//   N6: "Residents Behave In A Manner That People Generally Disapprove Of.",
+//   N7: "Instigates Rebellious Attitude Among Young Girls.",
+//   N8: "Higher Bank Balance For Its Occupants.",
+// };
+
+// const ZONES_DATA_16 = {
+//   N: {
+//     name: "North",
+//     color: "#0000FF",
+//     attr: "Money and Opportunities",
+//     element: "Water",
+//     covers:
+//       "BHALLAT (spread over 2 padas of Pishach Vithi & Manushya Vithi N4), SOMA (spread over 2 padas of Pishach Vithi & Manushya Vithi N5), BHUDHAR (occupies Dev Vithi)",
+//   },
+//   NNE: {
+//     name: "North-North-East",
+//     color: "#0000FF",
+//     attr: "Health and Immunity",
+//     element: "Water",
+//     covers:
+//       "BHUJANG (spread over 2 padas of Pishach Vithi & Manushya Vithi N6), ADITI (spread over 1 pada of Pishach Vithi N7), APA (occupies Manushya Vithi), BHUDHAR (occupies Dev Vithi)",
+//   },
+//   NE: {
+//     name: "North-East",
+//     color: "#0000FF",
+//     attr: "Clarity of Mind",
+//     element: "Water",
+//     covers:
+//       "DITI (spread over 1 pada of Pishach Vithi N8), APA (occupies Manushya Vithi), BHUDHAR (occupies Dev Vithi), SHIKHI (spread over 1 pada of Pishach Vithi E1), APAVATSA (occupies Manushya Vithi), ARYAMA (occupies Dev Vithi)",
+//   },
+//   ENE: {
+//     name: "East-North-East",
+//     color: "#008000",
+//     attr: "Recreation and Fun",
+//     element: "Air",
+//     covers:
+//       "PARJANYA (spread over 1 pada of Pishach Vithi E2), APAVATSA (occupies Manushya Vithi), ARYAMA (occupies Dev Vithi), JAYANTA (spread over 2 padas of Pishach Vithi & Manushya Vithi E3), ARYAMA (occupies Dev Vithi)",
+//   },
+//   E: {
+//     name: "East",
+//     color: "#008000",
+//     attr: "Social Association",
+//     element: "Air",
+//     covers:
+//       "INDRA (spread over 2 padas of Pishach Vithi & Manushya Vithi E4), RAVI (spread over 2 padas of Pishach Vithi & Manushya Vithi E5), ARYAMA (occupies Dev Vithi)",
+//   },
+//   ESE: {
+//     name: "East-South-East",
+//     color: "#008000",
+//     attr: "Anxiety and Analysis",
+//     element: "Air",
+//     covers:
+//       "SATYA (spread over 2 padas of Pishach Vithi E6), BHRISH (spread over 1 pada of Pishach Vithi E7), SAVITA (occupies Manushya Vithi), ARYAMA (occupies Dev Vithi)",
+//   },
+//   SE: {
+//     name: "South-East",
+//     color: "#FF0000",
+//     attr: "Cash Flow",
+//     element: "Fire",
+//     covers:
+//       "AKASH (spread over 1 pada of Pishach Vithi E8), SAVITA (occupies Manushya Vithi), ARYAMA (occupies Dev Vithi), ANIL (spread over 1 pada of Pishach Vithi S1), SOSHA (occupies Manushya Vithi), VIVASVAN (occupies Dev Vithi)",
+//   },
+//   SSE: {
+//     name: "South-South-East",
+//     color: "#FF0000",
+//     attr: "Power and Confidence",
+//     element: "Fire",
+//     covers:
+//       "PUSHA (spread over 1 pada of Pishach Vithi S2), SOSHA (occupies Manushya Vithi), VIVASVAN (occupies Dev Vithi), VITHATHA (spread over 2 padas of Pishach Vithi & Manushya Vithi S3), VIVASVAN (occupies Dev Vithi)",
+//   },
+//   S: {
+//     name: "South",
+//     color: "#FF0000",
+//     attr: "Rest, Relaxation and Fame",
+//     element: "Fire",
+//     covers:
+//       "GRIHAKSHAT (spread over 2 padas of Pishach Vithi & Manushya Vithi S4), YAMA (spread over 2 padas of Pishach Vithi & Manushya Vithi S5), VIVASVAN (occupies Dev Vithi)",
+//   },
+//   SSW: {
+//     name: "South-South-West",
+//     color: "#FFFF00",
+//     attr: "Expenditure and Wastage",
+//     element: "Earth",
+//     covers:
+//       "GANDHARVA (spread over 2 padas of Pishach Vithi & Manushya Vithi S6), BHRINGARAJ (spread over 1 pada of Pishach Vithi S7), INDRA (occupies Manushya Vithi), VIVASVAN (occupies Dev Vithi)",
+//   },
+//   SW: {
+//     name: "South-West",
+//     color: "#FFFF00",
+//     attr: "Relationship and Skills",
+//     element: "Earth",
+//     covers:
+//       "MRIGA (spread over 1 pada of Pishach Vithi S8), INDRA occupies Manushya Vithi, VIVASVAN occupies Dev Vithi, PITRI (spread over 1 pada of Pishach Vithi W1), JAYA occupies Manushya Vithi, MITRA in Dev Vithi",
+//   },
+//   WSW: {
+//     name: "West-South-West",
+//     color: "#A9A9A9",
+//     attr: "Educations and Savings",
+//     element: "Space",
+//     covers:
+//       "DAUVARIK (spread over 1 pada of Pishach Vithi W2), JAYA occupies Manushya Vithi, MITRA in Dev Vithi, SUGRIVA (spread over 2 padas of Pishach Vithi & Manushya Vithi W3), MITRA in Dev Vithi",
+//   },
+//   W: {
+//     name: "West",
+//     color: "#A9A9A9",
+//     attr: "Gains and Profits",
+//     element: "Space",
+//     covers:
+//       "PUSHPADANT (spread over 2 padas of Pishach Vithi & Manushya Vithi W4), VARUN (spread over 2 padas of Pishach Vithi & Mathushya Vithi W5), MITRA in Dev Vithi",
+//   },
+//   WNW: {
+//     name: "West-North-West",
+//     color: "#A9A9A9",
+//     attr: "Depression",
+//     element: "Space",
+//     covers:
+//       "ASURA (spread over 2 padas of Pishach Vithi & Manushya Vithi W6), SOSHA (spread over 1 pada of Pishach Vithi W7), RUDRA occupies Manushya Vithi, MITRA in Dev Vithi",
+//   },
+//   NW: {
+//     name: "North-West",
+//     color: "#A9A9A9",
+//     attr: "Support and Banking",
+//     element: "Earth",
+//     covers:
+//       "PAPA YAKSHMA (spread over 1 pada of Pishach Vithi W8), RUDRA occupies Manushya Vithi, MITRA occupies Dev Vithi, ROGA (spread over 1 pada of Pishach Vithi N1), RAJYAKSHAMA occupies Manushya Vithi, BHUDHAR in Dev Vithi",
+//   },
+//   NNW: {
+//     name: "North-North-West",
+//     color: "#0000FF",
+//     attr: "Attraction and Sex",
+//     element: "Water",
+//     covers:
+//       "NAGA (spread over 1 pada of Pishach Vithi N2), RAJYAKSHAMA occupies Manushya Vithi, BHUDHAR in Dev Vithi, MUKHYA (spread over 2 padas of Pishach Vithi & Manushya Vithi N3), BHUDHAR in Dev Vithi",
+//   },
+// };
+
+// const ZONES_DATA_8 = {
+//   N: {
+//     name: "North",
+//     color: "#0000FF",
+//     desc: "DISHA RULING PLANET : MERCURY DISHA PALAK DIETY : KUBER DISHA PALAK VEHICLE : WHITE HORSE DISHA PALAK WEAPON : GADA ASTHLAKSHMI : DHANLAKSHMI COLOUR : GREEN North direction represent Money or Treasure and New opportunities.",
+//   },
+//   NE: {
+//     name: "North-East",
+//     color: "#0000FF",
+//     desc: "DISHA RULING PLANET : JUPITER DISHA PALAK DIETY : SHIVA / ISHAAN DISHA PALAK VEHICLE : VRASHABH DISHA PALAK WEAPON : TRISHUL ASTHLAKSHMI : SANTAAN LAKSHAMI COLOUR : YELLOW It is the Zone of Wisdom, Meditation and Inspiration.",
+//   },
+//   E: {
+//     name: "East",
+//     color: "#008000",
+//     desc: "DISHA RULING PLANET : SUN DISHA PALAK DIETY : INDRA DISHA PALAK VEHICLE : DISHA PALAK WEAPON : VAJRAYUDH ASTHLAKSHMI : AISHWARYA LAKSHMI COLOUR : WHITE The energy generated by East Zone facilitates the Social Connectivity.",
+//   },
+//   SE: {
+//     name: "South-East",
+//     color: "#FF0000",
+//     desc: "DISHA RULING PLANET : VENUS DISHA PALAK DIETY : AGNIDEV DISHA PALAK VEHICLE : BAKRA DISHA PALAK WEAPON : SHAKTI ASTHLAKSHMI : DHANLAKSHMI COLOUR : BROWN, MULTI COLOUR South East Direction is responsible for good health and healthy finanace.",
+//   },
+//   S: {
+//     name: "South",
+//     color: "#FF0000",
+//     desc: "DISHA RULING PLANET : MARS DISHA PALAK DIETY : YAM DISHA PALAK VEHICLE : MAHISH DISHA PALAK WEAPON : KAALPAASH ASTHLAKSHMI : AADILAKSHMI COLOUR : RED Most importantly, this is the Zone of Fame, Recognition and Social Reputation.",
+//   },
+//   SW: {
+//     name: "South-West",
+//     color: "#FFFF00",
+//     desc: "DISHA RULING PLANET : RAHU DISHA PALAK DIETY : NAIRUTI DISHA PALAK VEHICLE : NAR (MANUSHAYA) DISHA PALAK WEAPON : SWORD ASTHLAKSHMI : DHAIRYA LAKSHAMI COLOUR : SMOOKY It is the direction of Skill, Marriage, Family Harmony, Bonding, Stability in life and Relationships.",
+//   },
+//   W: {
+//     name: "West",
+//     color: "#A9A9A9",
+//     desc: "DISHA RULING PLANET : SATURN DISHA PALAK DIETY : VARUN DEV DISHA PALAK VEHICLE : CROCODILE (MAGAR) DISHA PALAK WEAPON : PAASH ASTHLAKSHMI : GAJ LAKSHMI COLOUR : BLACK The West direction is capable of giving success, glory, fame and fortune.",
+//   },
+//   NW: {
+//     name: "North-West",
+//     color: "#A9A9A9",
+//     desc: "DISHA RULING PLANET : MOON DISHA PALAK DIETY : VAAYU DEV DISHA PALAK VEHICLE : HIRAN ( DEER) DISHA PALAK WEAPON : ANKUSH ASTHLAKSHMI : VIJAY LAKSHMI COLOUR : WHITE The North West is responsible for relationsships, friends, enemies and support system.",
+//   },
+// };
+
 const ZONES_DATA_32 = {
-  E1: "This Entrance Causes Fire Accidents And Unexpected Losses",
-  E2: "This Entrance Induces Wasteful Expenditure. For An Expecting Mother, It Will Increase The Probability Of Birth Of Baby.",
-  E3: "This Is An Auspicious Zone Entrance Which Brings Money, Profits And Overall Success",
-  E4: "This Entrance Helps The Inhabitants Build Beneficial And Close Association With Government Officials Or With Those In Authority",
-  E5: "This Entrance Makes People Extremely Short-tempered, Bordering On Insanity At Times.",
-  E6: "This Entrance Makes It Difficult For People To Keep Their Word Making Them Appear Unreliable.",
-  E7: "People Of Such Houses Become Insensitive Towards The Problems Of Other People.",
-  E8: "This Entrance Paves Way For Accidents, Financial Losses, Burglary And Other Such Problems.",
-  S1: "This Entrance Negatively Impacts Children, Especially The Boys Of The House. Their Actions Go Against Their Parents Expectations.",
-  S2: "This Entrance Increase The Tendency To Work For Others. It Is Good For People Working In M Or Similar Setups.",
-  S3: "This Entrance Brings Immense Prosperity. The Occupants Of Such A House Become Smarter And Their Work Gets Done Easily",
-  S4: "Industries In Such Plots Are Highly Successful. The Family Residing In Such A Space Is Bless With More Sons.",
-  S5: "The People In Such Houses Are Rarely Free From Debts. They Feel Incapable Of Making Good Use Of Their Intellect.",
-  S6: "A Door Inducing Abysmal Poverty",
-  S7: "People Residing In Such Houses Suffer, As Their Efforts Towards A Profession Or Relationship Keep Going Waste.",
-  S8: "The Most Ominous Entrance, Gradually Disconnects The Family From The Rest Of The World.",
-  W1: "This Entrance IS NEGATIVE FOT THE RESIDENTS Financial Position And Life Span",
-  W2: "Creates Instability In Career. Lack Clarity Of Thought.",
-  W3: "This Entrance Brings Astounding Growth And Prosperity.",
-  W4: "Overall It Is Good Entrance. Generally Smooth Life.",
-  W5: "Entrance Makes One A Perfectionist To The Extent Of Becoming Delusional.",
-  W6: "This Entrance Makes People Prone To Mental Depression.",
-  W7: "Causes Loss Of General Happiness. Resorts To Drugs And Alcohol.",
-  W8: "Do Not Mind Adopting Unfair And Unlawful Means.",
-  N1: "Harm Caused By Bad Intentions Of Other People.",
-  N2: "A Fear Of Enemies Stalks People Living In Such Houses.",
-  N3: "Bring Lots Of Money And Male Progeny.",
-  N4: "Abundance Of Money, Inherited And / Or Earned.",
-  N5: "Makes People Religious, Non-aggressive And Calm.",
-  N6: "Residents Behave In A Manner That People Generally Disapprove Of.",
-  N7: "Instigates Rebellious Attitude Among Young Girls.",
-  N8: "Higher Bank Balance For Its Occupants.",
+  E1: "This entrance is linked to potential fire hazards and unforeseen financial setbacks.",
+  E2: "This entry may lead to unnecessary spending. It is also believed to increase the chances of male childbirth for expectant mothers.",
+  E3: "A highly positive entrance that attracts wealth, business gains, and overall prosperity.",
+  E4: "This door fosters strong connections with government authorities and influential people in power.",
+  E5: "This entrance can trigger extreme anger issues and unstable mental states among residents.",
+  E6: "This entry causes people to falter on their commitments, leading to a loss of social trust.",
+  E7: "Inhabitants of such homes may develop a lack of empathy towards others' struggles.",
+  E8: "This path is prone to accidents, theft, and significant monetary drains.",
+  S1: "Negatively affects children, particularly boys, making them more likely to disregard parental guidance.",
+  S2: "This entrance promotes a mindset of service; ideal for those working in multi-national companies or similar corporate roles.",
+  S3: "Brings great wealth and success. Occupants tend to work more efficiently and intelligently.",
+  S4: "Extremely beneficial for industrial success and is associated with the birth of more male children in the family.",
+  S5: "Residents often find themselves trapped in debt and struggle to utilize their mental potential effectively.",
+  S6: "A doorway that is traditionally associated with extreme financial hardship and poverty.",
+  S7: "Efforts in both career and personal relationships often fail to yield results for people in this house.",
+  S8: "A highly unfavorable entrance that gradually leads to the social isolation of the family.",
+  W1: "This entry has a detrimental impact on the residents' financial health and overall longevity.",
+  W2: "Leads to a lack of mental clarity and creates frequent hurdles in career growth.",
+  W3: "A powerful entrance that invites massive financial expansion and abundance.",
+  W4: "A generally auspicious entrance that ensures a balanced and hassle-free lifestyle.",
+  W5: "This door may turn residents into obsessive perfectionists, sometimes leading to irrational behavior.",
+  W6: "People residing here may become susceptible to low moods and mental depression.",
+  W7: "Often leads to a loss of inner peace and may drive residents toward addictive habits.",
+  W8: "Occupants might become inclined toward unethical practices or unlawful activities for personal gain.",
+  N1: "Residents may face trouble due to the ill-will or negative intentions of outsiders.",
+  N2: "Creates a constant sense of insecurity or fear regarding enemies and competitors.",
+  N3: "A very lucky entrance that brings financial growth and the blessing of male progeny.",
+  N4: "Ensures a steady flow of wealth, whether through inheritance or personal hard work.",
+  N5: "Promotes a peaceful, non-confrontational, and spiritually inclined nature in people.",
+  N6: "Inhabitants may adopt behaviors that lead to social disapproval or criticism.",
+  N7: "This entrance can spark a highly rebellious nature among the younger women of the house.",
+  N8: "Consistently helps the residents in accumulating wealth and maintaining a high bank balance.",
 };
+
 
 const ZONES_DATA_16 = {
   N: {
@@ -55,7 +265,7 @@ const ZONES_DATA_16 = {
     attr: "Money and Opportunities",
     element: "Water",
     covers:
-      "BHALLAT (spread over 2 padas of Pishach Vithi & Manushya Vithi N4), SOMA (spread over 2 padas of Pishach Vithi & Manushya Vithi N5), BHUDHAR (occupies Dev Vithi)",
+      "Includes BHALLAT (positioned in N4 sectors of Pishach & Manushya Vithi), SOMA (covering 2 padas in N5), and BHUDHAR (aligned with Dev Vithi)",
   },
   NNE: {
     name: "North-North-East",
@@ -63,7 +273,7 @@ const ZONES_DATA_16 = {
     attr: "Health and Immunity",
     element: "Water",
     covers:
-      "BHUJANG (spread over 2 padas of Pishach Vithi & Manushya Vithi N6), ADITI (spread over 1 pada of Pishach Vithi N7), APA (occupies Manushya Vithi), BHUDHAR (occupies Dev Vithi)",
+      "Incorporates BHUJANG (spanning N6 sectors), ADITI (occupying 1 pada in N7), along with APA (Manushya Vithi) and BHUDHAR (situated in Dev Vithi)",
   },
   NE: {
     name: "North-East",
@@ -71,7 +281,7 @@ const ZONES_DATA_16 = {
     attr: "Clarity of Mind",
     element: "Water",
     covers:
-      "DITI (spread over 1 pada of Pishach Vithi N8), APA (occupies Manushya Vithi), BHUDHAR (occupies Dev Vithi), SHIKHI (spread over 1 pada of Pishach Vithi E1), APAVATSA (occupies Manushya Vithi), ARYAMA (occupies Dev Vithi)",
+      "Encompasses DITI (N8 sector), APA, and BHUDHAR. Also features SHIKHI (E1 sector), APAVATSA, and ARYAMA within the inner vithis.",
   },
   ENE: {
     name: "East-North-East",
@@ -79,7 +289,7 @@ const ZONES_DATA_16 = {
     attr: "Recreation and Fun",
     element: "Air",
     covers:
-      "PARJANYA (spread over 1 pada of Pishach Vithi E2), APAVATSA (occupies Manushya Vithi), ARYAMA (occupies Dev Vithi), JAYANTA (spread over 2 padas of Pishach Vithi & Manushya Vithi E3), ARYAMA (occupies Dev Vithi)",
+      "Governed by PARJANYA (E2 sector), APAVATSA, and JAYANTA (E3 sector), with ARYAMA occupying the Dev Vithi area.",
   },
   E: {
     name: "East",
@@ -87,7 +297,7 @@ const ZONES_DATA_16 = {
     attr: "Social Association",
     element: "Air",
     covers:
-      "INDRA (spread over 2 padas of Pishach Vithi & Manushya Vithi E4), RAVI (spread over 2 padas of Pishach Vithi & Manushya Vithi E5), ARYAMA (occupies Dev Vithi)",
+      "This zone features INDRA (E4 sector) and RAVI (E5 sector), supported by ARYAMA in the central Dev Vithi.",
   },
   ESE: {
     name: "East-South-East",
@@ -95,7 +305,7 @@ const ZONES_DATA_16 = {
     attr: "Anxiety and Analysis",
     element: "Air",
     covers:
-      "SATYA (spread over 2 padas of Pishach Vithi E6), BHRISH (spread over 1 pada of Pishach Vithi E7), SAVITA (occupies Manushya Vithi), ARYAMA (occupies Dev Vithi)",
+      "Managed by SATYA (E6 sector) and BHRISH (E7 sector), incorporating SAVITA and ARYAMA's zonal influence.",
   },
   SE: {
     name: "South-East",
@@ -103,7 +313,7 @@ const ZONES_DATA_16 = {
     attr: "Cash Flow",
     element: "Fire",
     covers:
-      "AKASH (spread over 1 pada of Pishach Vithi E8), SAVITA (occupies Manushya Vithi), ARYAMA (occupies Dev Vithi), ANIL (spread over 1 pada of Pishach Vithi S1), SOSHA (occupies Manushya Vithi), VIVASVAN (occupies Dev Vithi)",
+      "Contains AKASH (E8 sector), SAVITA, and ARYAMA. Also includes ANIL (S1 sector), SOSHA, and VIVASVAN.",
   },
   SSE: {
     name: "South-South-East",
@@ -111,7 +321,7 @@ const ZONES_DATA_16 = {
     attr: "Power and Confidence",
     element: "Fire",
     covers:
-      "PUSHA (spread over 1 pada of Pishach Vithi S2), SOSHA (occupies Manushya Vithi), VIVASVAN (occupies Dev Vithi), VITHATHA (spread over 2 padas of Pishach Vithi & Manushya Vithi S3), VIVASVAN (occupies Dev Vithi)",
+      "Includes PUSHA (S2 sector), SOSHA, and VIVASVAN. The VITHATHA energy (S3 sector) also resides here.",
   },
   S: {
     name: "South",
@@ -119,7 +329,7 @@ const ZONES_DATA_16 = {
     attr: "Rest, Relaxation and Fame",
     element: "Fire",
     covers:
-      "GRIHAKSHAT (spread over 2 padas of Pishach Vithi & Manushya Vithi S4), YAMA (spread over 2 padas of Pishach Vithi & Manushya Vithi S5), VIVASVAN (occupies Dev Vithi)",
+      "Features the presence of GRIHAKSHAT (S4 sector) and YAMA (S5 sector), with VIVASVAN in the Dev Vithi.",
   },
   SSW: {
     name: "South-South-West",
@@ -127,7 +337,7 @@ const ZONES_DATA_16 = {
     attr: "Expenditure and Wastage",
     element: "Earth",
     covers:
-      "GANDHARVA (spread over 2 padas of Pishach Vithi & Manushya Vithi S6), BHRINGARAJ (spread over 1 pada of Pishach Vithi S7), INDRA (occupies Manushya Vithi), VIVASVAN (occupies Dev Vithi)",
+      "Governed by GANDHARVA (S6 sector) and BHRINGARAJ (S7 sector), alongside INDRA and VIVASVAN.",
   },
   SW: {
     name: "South-West",
@@ -135,7 +345,7 @@ const ZONES_DATA_16 = {
     attr: "Relationship and Skills",
     element: "Earth",
     covers:
-      "MRIGA (spread over 1 pada of Pishach Vithi S8), INDRA occupies Manushya Vithi, VIVASVAN occupies Dev Vithi, PITRI (spread over 1 pada of Pishach Vithi W1), JAYA occupies Manushya Vithi, MITRA in Dev Vithi",
+      "Core influence of MRIGA (S8 sector) and PITRI (W1 sector). Managed by INDRA, VIVASVAN, JAYA, and MITRA.",
   },
   WSW: {
     name: "West-South-West",
@@ -143,7 +353,7 @@ const ZONES_DATA_16 = {
     attr: "Educations and Savings",
     element: "Space",
     covers:
-      "DAUVARIK (spread over 1 pada of Pishach Vithi W2), JAYA occupies Manushya Vithi, MITRA in Dev Vithi, SUGRIVA (spread over 2 padas of Pishach Vithi & Manushya Vithi W3), MITRA in Dev Vithi",
+      "Influenced by DAUVARIK (W2 sector) and SUGRIVA (W3 sector). Incorporates JAYA and MITRA in the inner padas.",
   },
   W: {
     name: "West",
@@ -151,7 +361,7 @@ const ZONES_DATA_16 = {
     attr: "Gains and Profits",
     element: "Space",
     covers:
-      "PUSHPADANT (spread over 2 padas of Pishach Vithi & Manushya Vithi W4), VARUN (spread over 2 padas of Pishach Vithi & Mathushya Vithi W5), MITRA in Dev Vithi",
+      "Features PUSHPADANT (W4 sector) and VARUN (W5 sector), with MITRA occupying the Dev Vithi.",
   },
   WNW: {
     name: "West-North-West",
@@ -159,7 +369,7 @@ const ZONES_DATA_16 = {
     attr: "Depression",
     element: "Space",
     covers:
-      "ASURA (spread over 2 padas of Pishach Vithi & Manushya Vithi W6), SOSHA (spread over 1 pada of Pishach Vithi W7), RUDRA occupies Manushya Vithi, MITRA in Dev Vithi",
+      "Incorporates ASURA (W6 sector) and SOSHA (W7 sector), along with the presence of RUDRA and MITRA.",
   },
   NW: {
     name: "North-West",
@@ -167,7 +377,7 @@ const ZONES_DATA_16 = {
     attr: "Support and Banking",
     element: "Earth",
     covers:
-      "PAPA YAKSHMA (spread over 1 pada of Pishach Vithi W8), RUDRA occupies Manushya Vithi, MITRA occupies Dev Vithi, ROGA (spread over 1 pada of Pishach Vithi N1), RAJYAKSHAMA occupies Manushya Vithi, BHUDHAR in Dev Vithi",
+      "Managed by PAPA YAKSHMA (W8 sector) and ROGA (N1 sector), including RUDRA, MITRA, and BHUDHAR.",
   },
   NNW: {
     name: "North-North-West",
@@ -175,53 +385,53 @@ const ZONES_DATA_16 = {
     attr: "Attraction and Sex",
     element: "Water",
     covers:
-      "NAGA (spread over 1 pada of Pishach Vithi N2), RAJYAKSHAMA occupies Manushya Vithi, BHUDHAR in Dev Vithi, MUKHYA (spread over 2 padas of Pishach Vithi & Manushya Vithi N3), BHUDHAR in Dev Vithi",
+      "Features NAGA (N2 sector) and MUKHYA (N3 sector), with RAJYAKSHAMA and BHUDHAR in the inner layers.",
   },
 };
+
 
 const ZONES_DATA_8 = {
   N: {
     name: "North",
     color: "#0000FF",
-    desc: "DISHA RULING PLANET : MERCURY DISHA PALAK DIETY : KUBER DISHA PALAK VEHICLE : WHITE HORSE DISHA PALAK WEAPON : GADA ASTHLAKSHMI : DHANLAKSHMI COLOUR : GREEN North direction represent Money or Treasure and New opportunities.",
+    desc: "GOVERNING PLANET: MERCURY | GUARDIAN DEITY: KUBER | VEHICLE: WHITE HORSE | WEAPON: GADA | LAKSHMI ASPECT: DHANLAKSHMI | COLOR: GREEN. The North is the quadrant of wealth accumulation and professional opportunities.",
   },
   NE: {
     name: "North-East",
     color: "#0000FF",
-    desc: "DISHA RULING PLANET : JUPITER DISHA PALAK DIETY : SHIVA / ISHAAN DISHA PALAK VEHICLE : VRASHABH DISHA PALAK WEAPON : TRISHUL ASTHLAKSHMI : SANTAAN LAKSHAMI COLOUR : YELLOW It is the Zone of Wisdom, Meditation and Inspiration.",
+    desc: "GOVERNING PLANET: JUPITER | GUARDIAN DEITY: SHIVA / ISHAAN | VEHICLE: VRASHABH | WEAPON: TRISHUL | LAKSHMI ASPECT: SANTAAN LAKSHAMI | COLOR: YELLOW. This is the sacred zone for spiritual wisdom, deep meditation, and creative inspiration.",
   },
   E: {
     name: "East",
     color: "#008000",
-    desc: "DISHA RULING PLANET : SUN DISHA PALAK DIETY : INDRA DISHA PALAK VEHICLE : DISHA PALAK WEAPON : VAJRAYUDH ASTHLAKSHMI : AISHWARYA LAKSHMI COLOUR : WHITE The energy generated by East Zone facilitates the Social Connectivity.",
+    desc: "GOVERNING PLANET: SUN | GUARDIAN DEITY: INDRA | VEHICLE: AIRAVAT | WEAPON: VAJRAYUDH | LAKSHMI ASPECT: AISHWARYA LAKSHMI | COLOR: WHITE. The East governs social expansion and helps in building influential community connections.",
   },
   SE: {
     name: "South-East",
     color: "#FF0000",
-    desc: "DISHA RULING PLANET : VENUS DISHA PALAK DIETY : AGNIDEV DISHA PALAK VEHICLE : BAKRA DISHA PALAK WEAPON : SHAKTI ASTHLAKSHMI : DHANLAKSHMI COLOUR : BROWN, MULTI COLOUR South East Direction is responsible for good health and healthy finanace.",
+    desc: "GOVERNING PLANET: VENUS | GUARDIAN DEITY: AGNIDEV | VEHICLE: GOAT | WEAPON: SHAKTI | LAKSHMI ASPECT: DHANLAKSHMI | COLOR: MULTI-COLORED. This direction is crucial for maintaining physical vigor and stable financial growth.",
   },
   S: {
     name: "South",
     color: "#FF0000",
-    desc: "DISHA RULING PLANET : MARS DISHA PALAK DIETY : YAM DISHA PALAK VEHICLE : MAHISH DISHA PALAK WEAPON : KAALPAASH ASTHLAKSHMI : AADILAKSHMI COLOUR : RED Most importantly, this is the Zone of Fame, Recognition and Social Reputation.",
+    desc: "GOVERNING PLANET: MARS | GUARDIAN DEITY: YAM | VEHICLE: BUFFALO | WEAPON: KAALPAASH | LAKSHMI ASPECT: AADILAKSHMI | COLOR: RED. This is the zone of public recognition, social standing, and lasting fame.",
   },
   SW: {
     name: "South-West",
     color: "#FFFF00",
-    desc: "DISHA RULING PLANET : RAHU DISHA PALAK DIETY : NAIRUTI DISHA PALAK VEHICLE : NAR (MANUSHAYA) DISHA PALAK WEAPON : SWORD ASTHLAKSHMI : DHAIRYA LAKSHAMI COLOUR : SMOOKY It is the direction of Skill, Marriage, Family Harmony, Bonding, Stability in life and Relationships.",
+    desc: "GOVERNING PLANET: RAHU | GUARDIAN DEITY: NAIRUTI | VEHICLE: MAN | WEAPON: SWORD | LAKSHMI ASPECT: DHAIRYA LAKSHAMI | COLOR: SMOKY. It influences personal skills, marital stability, family cohesion, and overall life grounding.",
   },
   W: {
     name: "West",
     color: "#A9A9A9",
-    desc: "DISHA RULING PLANET : SATURN DISHA PALAK DIETY : VARUN DEV DISHA PALAK VEHICLE : CROCODILE (MAGAR) DISHA PALAK WEAPON : PAASH ASTHLAKSHMI : GAJ LAKSHMI COLOUR : BLACK The West direction is capable of giving success, glory, fame and fortune.",
+    desc: "GOVERNING PLANET: SATURN | GUARDIAN DEITY: VARUN DEV | VEHICLE: CROCODILE | WEAPON: PAASH | LAKSHMI ASPECT: GAJ LAKSHMI | COLOR: BLACK. The West is the sector of fulfillment, helping one achieve success, glory, and prosperity.",
   },
   NW: {
     name: "North-West",
     color: "#A9A9A9",
-    desc: "DISHA RULING PLANET : MOON DISHA PALAK DIETY : VAAYU DEV DISHA PALAK VEHICLE : HIRAN ( DEER) DISHA PALAK WEAPON : ANKUSH ASTHLAKSHMI : VIJAY LAKSHMI COLOUR : WHITE The North West is responsible for relationsships, friends, enemies and support system.",
+    desc: "GOVERNING PLANET: MOON | GUARDIAN DEITY: VAAYU DEV | VEHICLE: DEER | WEAPON: ANKUSH | LAKSHMI ASPECT: VIJAY LAKSHMI | COLOR: WHITE. This quadrant manages external support, social relationships, and helps deal with competitors.",
   },
 };
-
 const ZONES_KEYS = Object.keys(ZONES_DATA_16);
 
 // --- HELPERS ---
